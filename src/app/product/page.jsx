@@ -1,0 +1,196 @@
+'use client';
+
+import React, { useState } from "react";
+import watchImage from "../assets/watch.png";
+import airpodsImage from "../assets/airpods.png";
+import headphoneImage from "../assets/headphone.png";
+import cameraImage from "../assets/camera.png";
+
+import usbchubImage from "../assets/usb-c-hub.png";
+import graphicsTabletImage from "../assets/graphicstablet.png";
+import monitorImage from "../assets/monitor.png";
+import tabletImage from "../assets/tablet.png";
+import mechanicalImage from "../assets/mechanicalkeyboard.png";
+
+
+function Product() {
+  const [products, setProducts] = useState([
+    { id: 1, name: "Smart Watch", image: watchImage, count: 0, price: 299 },
+    { id: 2, name: "Wireless Earbuds", image: airpodsImage, count: 0, price: 149 },
+    { id: 3, name: "Headphones", image: headphoneImage, count: 0, price: 199 },
+    { id: 4, name: "Digital Camera", image: cameraImage, count: 0, price: 899 },
+    { id: 5, name: "Tablet", image: tabletImage, count: 0, price: 499 },
+    { id: 6, name: "External Hard Drive", image: headphoneImage, count: 0, price: 89 },
+    { id: 7, name: "Mechanical Keyboard", image: mechanicalImage, count: 0, price: 129 },
+    { id: 8, name: "Monitor", image: monitorImage, count: 0, price: 299 },
+    { id: 9, name: "Graphics Tablet", image: graphicsTabletImage, count: 0, price: 199 },
+    { id: 10, name: "USB-C Hub", image: usbchubImage, count: 0, price: 59 }
+  ]);
+
+  const [cartCount, setCartCount] = useState(0);
+
+  const handleAdd = (index) => {
+    setProducts((prev) =>
+      prev.map((p, i) => (i === index ? { ...p, count: p.count + 1 } : p))
+    );
+    setCartCount(cartCount + 1);
+  };
+
+  const handleRemove = (index) => {
+    if (products[index].count > 0) {
+      setProducts((prev) =>
+        prev.map((p, i) => (i === index ? { ...p, count: Math.max(0, p.count - 1) } : p))
+      );
+      setCartCount(cartCount - 1);
+    }
+  };
+
+  const handleRemoveAll = () => {
+    const totalItems = products.reduce((total, product) => total + product.count, 0);
+    setProducts((prev) => prev.map((p) => ({ ...p, count: 0 })));
+    setCartCount(0);
+  };
+
+  return (
+    <div style={{ position: "relative", minHeight: "100vh" }}>
+      {/* Store Header with Cart and Clear Button */}
+      <div style={{
+        position: "sticky",
+        top: "0",
+        backgroundColor: "#2980b9",
+        padding: "15px 20px",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        zIndex: 1000,
+        boxShadow: "0 2px 10px rgba(0,0,0,0.1)"
+      }}>
+        <h2 style={{ color: "white", margin: 0 }}>🛍️ My Store</h2>
+        <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+          <div style={{ position: "relative" }}>
+            <span style={{ color: "white", fontSize: "18px" }}>🛒</span>
+            {cartCount > 0 && (
+              <div style={{
+                position: "absolute",
+                top: "-8px",
+                right: "-8px",
+                backgroundColor: "#e74c3c",
+                color: "white",
+                borderRadius: "50%",
+                width: "20px",
+                height: "20px",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                fontWeight: "bold",
+                fontSize: "12px"
+              }}>
+                {cartCount}
+              </div>
+            )}
+          </div>
+          
+          {cartCount > 0 && (
+            <button
+              onClick={handleRemoveAll}
+              style={{
+                padding: "6px 12px",
+                background: "#e74c3c",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+                fontSize: "14px",
+                fontWeight: "bold"
+              }}
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div style={{ textAlign: "center", paddingTop: "20px", paddingBottom: "40px" }}>
+        <h1 style={{ color: "#2980b9" }}>Our Products</h1>
+        <p style={{ fontSize: "16px", color: "#333" }}>Check out our amazing products!</p>
+
+        <div style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "20px",
+          flexWrap: "wrap",
+          marginTop: "20px",
+          padding: "20px"
+        }}>
+          {products.map((product, index) => (
+            <div
+              key={product.id}
+              style={{
+                textAlign: "center",
+                border: "1px solid #ccc",
+                borderRadius: "10px",
+                padding: "15px",
+                width: "220px",
+                backgroundColor: "#fff",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.1)"
+              }}
+            >
+              <img
+                src={product.image}
+                alt={product.name}
+                style={{
+                  width: "150px",
+                  height: "150px",
+                  borderRadius: "10px",
+                  objectFit: "cover"
+                }}
+              />
+              <h3 style={{ marginTop: "10px", fontSize: "18px", color: "#2c3e50" }}>
+                {product.name}
+              </h3>
+              <p style={{ fontSize: "16px", fontWeight: "bold", color: "#27ae60" }}>
+                ${product.price}
+              </p>
+              <p>Count: {product.count}</p>
+              <div>
+                <button
+                  onClick={() => handleAdd(index)}
+                  style={{
+                    marginRight: "5px",
+                    padding: "8px 12px",
+                    cursor: "pointer",
+                    background: "#27ae60",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "5px",
+                    fontSize: "14px"
+                  }}
+                >
+                  Add
+                </button>
+                <button
+                  onClick={() => handleRemove(index)}
+                  style={{
+                    padding: "8px 12px",
+                    cursor: product.count === 0 ? "not-allowed" : "pointer",
+                    background: "rgba(164, 30, 30, 1)",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "5px",
+                    fontSize: "14px"
+                  }}
+                  disabled={product.count === 0}
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Product;
